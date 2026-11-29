@@ -1,0 +1,48 @@
+# ShayganDesk: daily check for new RustDesk releases and security advisories.
+# Opens alert issues and an "Update to RustDesk x.y.z" PR. See SHAYGANDESK.md.
+name: ShayganDesk upstream sync
+
+on:
+  schedule:
+    - cron: "17 3 * * *" # 03:17 UTC = 06:47 Tehran
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Print actions only, change nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shaygandesk-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'ShayganSoft/shaygandesk-client'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check SYNC_TOKEN
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          if [ -z "$SYNC_TOKEN" ]; then
+            echo "::error::Repository secret SYNC_TOKEN is missing. See SHAYGANDESK.md, section Setup."
+            exit 1
+          fi
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          token: ${{ secrets.SYNC_TOKEN }}
+
+      - name: Sync with upstream
+        env:
+          GH_TOKEN: ${{ secrets.SYNC_TOKEN }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: bash .shaygandesk/scripts/upstream-sync.sh
