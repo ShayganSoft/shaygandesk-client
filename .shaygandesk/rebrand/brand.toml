@@ -1,0 +1,30 @@
+# ShayganDesk brand values used by rebrand.py.
+# Environment variables override the server values per build, e.g. for staging:
+#   SHAYGANDESK_RENDEZVOUS, SHAYGANDESK_RS_PUB_KEY, SHAYGANDESK_API
+
+[app]
+name = "ShayganDesk"
+company = "Shaygan Soft"
+description = "ShayganDesk Remote Support"
+copyright = "Copyright © 2026 Shaygan Soft. Based on RustDesk (AGPL-3.0)."
+# URL scheme for deep links (shaygandesk://<id>). The client derives it from
+# the app name at runtime; the value here is for platform manifests.
+url_scheme = "shaygandesk"
+# macOS CFBundleIdentifier and Android applicationId.
+bundle_id = "ir.shaygansoft.desk"
+
+[server]
+rendezvous = "rs.shaygandesk.ir"
+# Public key of our hbbs (id_ed25519.pub, base64). Public by design.
+# Empty until the production server is deployed; release builds fail without it.
+pub_key = ""
+api = "https://api.shaygandesk.ir"
+
+[links]
+website = "https://shaygandesk.ir"
+download = "https://shaygandesk.ir/download"
+docs = "https://shaygandesk.ir/help/"
+privacy = "https://shaygandesk.ir/privacy"
+# Version endpoint. Unused while the updater is off for custom clients,
+# patched so the binary carries no rustdesk.com host.
+update_api = "https://shaygandesk.ir/api/version/latest"
