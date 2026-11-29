@@ -147,7 +147,7 @@ Client lead: merge by hand on a \`$branch\` branch and open the PR."
 
   printf '%s\n' "$latest" > .shaygandesk/upstream-tag
   git add .shaygandesk/upstream-tag
-  git commit -m "chore: track RustDesk $latest"
+  git diff --cached --quiet || git commit -m "chore: track RustDesk $latest"
 
   run git push origin "$branch"
   # The upstream branch is a plain mirror of the latest release tag.
