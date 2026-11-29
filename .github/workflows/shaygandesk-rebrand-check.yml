@@ -1,0 +1,41 @@
+# ShayganDesk: check that the rebrand script still applies cleanly and that no
+# new upstream brand strings (rustdesk.com, Purslane, com.carriez) appeared.
+# Runs on every pull request to main, including "Update to RustDesk x.y.z".
+name: ShayganDesk rebrand check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebrand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          submodules: true
+          filter: blob:none
+
+      - name: Patch anchors still match
+        run: python3 .shaygandesk/rebrand/rebrand.py --check --dev
+
+      - name: Apply rebrand
+        run: python3 .shaygandesk/rebrand/rebrand.py --dev
+
+      - name: Apply again (must be a no-op)
+        run: |
+          python3 .shaygandesk/rebrand/rebrand.py --dev | tee rerun.log
+          if grep -q '^apply' rerun.log; then
+            echo "::error::rebrand.py is not idempotent"
+            exit 1
+          fi
+
+      - name: No new upstream brand strings
+        run: python3 .shaygandesk/rebrand/rebrand.py --scan
