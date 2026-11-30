@@ -15,6 +15,7 @@ Usage (from the repository root):
     python3 .shaygandesk/rebrand/rebrand.py            # apply (needs pub_key)
     python3 .shaygandesk/rebrand/rebrand.py --dev      # allow a missing pub_key
     python3 .shaygandesk/rebrand/rebrand.py --check    # verify only, no writes
+    python3 .shaygandesk/rebrand/rebrand.py --icons agent   # agent build icon set
     python3 .shaygandesk/rebrand/rebrand.py --scan     # list leftover upstream brand strings
 
 Needs Python 3.11+ (tomllib) and the libs/hbb_common submodule checked out.
@@ -34,7 +35,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-ASSETS = HERE / "assets"
+ICON_SETS = {"customer": HERE / "assets", "agent": HERE / "assets-agent"}
 ALLOWLIST = HERE / "leftovers-allow.txt"
 
 ENV_OVERRIDES = {
@@ -321,14 +322,14 @@ def apply_patches(brand: dict, write: bool, dev: bool) -> list[str]:
     return problems
 
 
-def copy_assets(write: bool) -> list[str]:
+def copy_assets(assets: Path, write: bool) -> list[str]:
     problems: list[str] = []
-    if not ASSETS.is_dir():
-        return problems
-    for src in sorted(ASSETS.rglob("*")):
+    if not assets.is_dir():
+        return [f"icon set missing: {assets.relative_to(ROOT)}"]
+    for src in sorted(assets.rglob("*")):
         if not src.is_file() or src.name.startswith("."):
             continue
-        rel = src.relative_to(ASSETS)
+        rel = src.relative_to(assets)
         dst = ROOT / rel
         if not dst.is_file():
             problems.append(f"asset target gone upstream: {rel}")
@@ -388,6 +389,8 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="verify only, write nothing")
     ap.add_argument("--dev", action="store_true", help="allow an empty server.pub_key")
     ap.add_argument("--scan", action="store_true", help="report leftover brand strings")
+    ap.add_argument("--icons", choices=sorted(ICON_SETS), default="customer",
+                    help="icon set: customer (Support, Host) or agent")
     ap.add_argument("--write-allowlist", action="store_true",
                     help="with --scan: accept every current hit")
     args = ap.parse_args()
@@ -403,7 +406,12 @@ def main() -> int:
         else:
             brand = load_brand()
             problems += apply_patches(brand, write=not args.check, dev=args.dev)
-            problems += copy_assets(write=not args.check)
+            if args.check:
+                # Both icon sets must still match upstream file paths.
+                for assets in ICON_SETS.values():
+                    problems += copy_assets(assets, write=False)
+            else:
+                problems += copy_assets(ICON_SETS[args.icons], write=True)
     except RebrandError as e:
         problems = [str(e)]
 
