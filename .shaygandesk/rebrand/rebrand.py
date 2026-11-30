@@ -254,6 +254,55 @@ PATCHES: list[Patch] = [
       '<color name="ic_launcher_background">#ffffff</color>',
       '<color name="ic_launcher_background">#1E1E1E</color>'),
 
+    # --- build profiles (Agent / Support / Host) ---
+    # The profile JSON is baked in at compile time via SHAYGANDESK_PROFILE.
+    # With it, the client ignores custom.txt files and runtime config strings
+    # (upstream trusts any custom.txt signed by RustDesk's own key) and never
+    # takes a server from the exe file name.
+    p("src/common.rs",
+      'pub fn load_custom_client() {\n'
+      '    #[cfg(debug_assertions)]\n',
+      'pub fn load_custom_client() {\n'
+      '    // ShayganDesk: the build-time profile wins; custom.txt files are ignored.\n'
+      '    if let Some(profile) = option_env!("SHAYGANDESK_PROFILE") {\n'
+      '        apply_custom_client(profile.as_bytes());\n'
+      '        return;\n'
+      '    }\n'
+      '    #[cfg(debug_assertions)]\n'),
+    p("src/common.rs",
+      'pub fn read_custom_client(config: &str) {\n'
+      '    let Ok(data) = decode64(config) else {\n',
+      'pub fn read_custom_client(config: &str) {\n'
+      '    // ShayganDesk: runtime config strings are ignored when a profile is baked in.\n'
+      '    if let Some(profile) = option_env!("SHAYGANDESK_PROFILE") {\n'
+      '        apply_custom_client(profile.as_bytes());\n'
+      '        return;\n'
+      '    }\n'
+      '    let Ok(data) = decode64(config) else {\n'),
+    p("src/common.rs",
+      '        log::error!("Failed to dec custom client config");\n'
+      '        return;\n'
+      '    };\n'
+      '    let Ok(mut data) =\n'
+      '        serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(&data)\n',
+      '        log::error!("Failed to dec custom client config");\n'
+      '        return;\n'
+      '    };\n'
+      '    apply_custom_client(&data);\n'
+      '}\n'
+      '\n'
+      'fn apply_custom_client(data: &[u8]) {\n'
+      '    let Ok(mut data) =\n'
+      '        serde_json::from_slice::<std::collections::HashMap<String, serde_json::Value>>(data)\n'),
+    p("src/platform/windows.rs",
+      'pub fn get_license_from_exe_name() -> ResultType<CustomServer> {\n'
+      '    let mut exe',
+      'pub fn get_license_from_exe_name() -> ResultType<CustomServer> {\n'
+      '    // ShayganDesk: never take a server from the exe file name.\n'
+      '    if option_env!("SHAYGANDESK_PROFILE").is_some() {\n'
+      '        bail!("server settings from the exe name are disabled");\n'
+      '    }\n'
+      '    let mut exe'),
 ]
 
 # Patterns for --scan: upstream brand strings that should not ship.
