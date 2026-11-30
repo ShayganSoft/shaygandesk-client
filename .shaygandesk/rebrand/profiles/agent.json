@@ -1,0 +1,22 @@
+{
+  "_about": "ShayganDesk (agent): Shaygan Soft support staff. Connects out only; nobody can connect in to a staff PC. Logs in to the Console for the address book and audit log.",
+  "conn-type": "outgoing",
+  "default-settings": {
+    "lang": "fa"
+  },
+  "override-settings": {
+    "custom-rendezvous-server": "@@server.rendezvous@@",
+    "relay-server": "@@server.rendezvous@@",
+    "key": "@@server.pub_key@@",
+    "api-server": "@@server.api@@",
+    "direct-server": "N",
+    "enable-lan-discovery": "N",
+    "enable-check-update": "N",
+    "allow-auto-update": "N",
+    "hide-server-settings": "Y",
+    "hide-proxy-settings": "Y",
+    "hide-websocket-settings": "Y",
+    "hide-help-cards": "Y",
+    "allow-deep-link-server-settings": "N"
+  }
+}

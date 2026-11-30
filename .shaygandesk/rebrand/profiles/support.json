@@ -1,0 +1,28 @@
+{
+  "_about": "ShayganDesk Support: customer, one-off help. Receives only, no install, every session needs the customer's Accept click.",
+  "conn-type": "incoming",
+  "disable-installation": "Y",
+  "disable-settings": "Y",
+  "disable-ab": "Y",
+  "disable-account": "Y",
+  "default-settings": {
+    "lang": "fa"
+  },
+  "override-settings": {
+    "custom-rendezvous-server": "@@server.rendezvous@@",
+    "relay-server": "@@server.rendezvous@@",
+    "key": "@@server.pub_key@@",
+    "api-server": "@@server.api@@",
+    "approve-mode": "click",
+    "direct-server": "N",
+    "enable-lan-discovery": "N",
+    "allow-remote-config-modification": "N",
+    "enable-check-update": "N",
+    "allow-auto-update": "N",
+    "hide-server-settings": "Y",
+    "hide-proxy-settings": "Y",
+    "hide-websocket-settings": "Y",
+    "hide-help-cards": "Y",
+    "allow-deep-link-server-settings": "N"
+  }
+}

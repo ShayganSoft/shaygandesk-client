@@ -16,6 +16,8 @@ Usage (from the repository root):
     python3 .shaygandesk/rebrand/rebrand.py --dev      # allow a missing pub_key
     python3 .shaygandesk/rebrand/rebrand.py --check    # verify only, no writes
     python3 .shaygandesk/rebrand/rebrand.py --icons agent   # agent build icon set
+    python3 .shaygandesk/rebrand/rebrand.py --profile support      # rebrand for one build
+    python3 .shaygandesk/rebrand/rebrand.py --print-profile support  # JSON for SHAYGANDESK_PROFILE
     python3 .shaygandesk/rebrand/rebrand.py --scan     # list leftover upstream brand strings
 
 Needs Python 3.11+ (tomllib) and the libs/hbb_common submodule checked out.
@@ -24,6 +26,7 @@ Needs Python 3.11+ (tomllib) and the libs/hbb_common submodule checked out.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -37,6 +40,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ICON_SETS = {"customer": HERE / "assets", "agent": HERE / "assets-agent"}
 ALLOWLIST = HERE / "leftovers-allow.txt"
+PROFILES = HERE / "profiles"
+# Which icon set each build uses.
+PROFILE_ICONS = {"agent": "agent", "support": "customer", "host": "customer"}
+# Top-level profile keys the client reads as hard settings (config.rs).
+HARD_KEYS = {"conn-type", "disable-tcp-listen", "disable-settings", "disable-ab",
+             "disable-account", "disable-installation"}
+# Every profile must lock these to our server, so nothing at runtime can move it.
+PINNED = ("custom-rendezvous-server", "relay-server", "key", "api-server")
 
 ENV_OVERRIDES = {
     "SHAYGANDESK_RENDEZVOUS": ("server", "rendezvous"),
@@ -242,6 +253,7 @@ PATCHES: list[Patch] = [
     p("flutter/android/app/src/main/res/values/ic_launcher_background.xml",
       '<color name="ic_launcher_background">#ffffff</color>',
       '<color name="ic_launcher_background">#1E1E1E</color>'),
+
 ]
 
 # Patterns for --scan: upstream brand strings that should not ship.
@@ -322,6 +334,65 @@ def apply_patches(brand: dict, write: bool, dev: bool) -> list[str]:
     return problems
 
 
+def known_option_keys() -> set[str]:
+    """Option names the client understands, from upstream's key lists."""
+    consts: dict[str, str] = {}
+    for f in ("libs/base/src/config/keys.rs", f"{HBB}/config.rs"):
+        consts.update(re.findall(r'pub const (OPTION_\w+): &str =\s*"([^"]+)"',
+                                 (ROOT / f).read_text(encoding="utf-8")))
+    src = (ROOT / "libs/base/src/config/keys.rs").read_text(encoding="utf-8")
+    keys: set[str] = set()
+    for arr in ("KEYS_DISPLAY_SETTINGS", "KEYS_LOCAL_SETTINGS", "KEYS_SETTINGS",
+                "KEYS_BUILDIN_SETTINGS"):
+        m = re.search(r"pub const " + arr + r"\b[^=]*=\s*&?\[(.*?)\];", src, re.S)
+        if not m:
+            raise RebrandError(f"cannot find {arr} in libs/base/src/config/keys.rs")
+        for name in re.findall(r"(OPTION_\w+)", m.group(1)):
+            if name not in consts:
+                raise RebrandError(f"cannot resolve {name} (upstream renamed it?)")
+            keys.add(consts[name].replace("_", "-"))
+    return keys
+
+
+def load_profile(name: str, brand: dict, dev: bool) -> str:
+    """Validate a profile and return it as compact JSON with brand values filled."""
+    path = PROFILES / f"{name}.json"
+    if not path.is_file():
+        raise RebrandError(f"no profile {name}: expected {path.relative_to(ROOT)}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    profile = {k: v for k, v in raw.items() if not k.startswith("_")}
+    known = known_option_keys()
+    errors: list[str] = []
+    for k, v in profile.items():
+        if k in ("default-settings", "override-settings"):
+            if not isinstance(v, dict):
+                errors.append(f"{k} must be an object")
+                continue
+            for k2, v2 in v.items():
+                if k2.replace("_", "-") not in known:
+                    errors.append(f"unknown option {k}.{k2}")
+                if not isinstance(v2, str):
+                    errors.append(f"{k}.{k2} must be a string")
+        elif k not in HARD_KEYS:
+            errors.append(f"unknown top-level key {k}")
+        elif not isinstance(v, str):
+            errors.append(f"{k} must be a string")
+    if profile.get("conn-type") not in ("incoming", "outgoing"):
+        errors.append("conn-type must be incoming or outgoing")
+    override = profile.get("override-settings", {})
+    for k in PINNED:
+        if k not in override:
+            errors.append(f"override-settings.{k} must be set (server lock)")
+    if errors:
+        raise RebrandError(f"profile {name}: " + "; ".join(errors))
+    if not brand["server"]["pub_key"]:
+        if not dev:
+            raise RebrandError("server.pub_key is empty; pass --dev for a local test build")
+        override.pop("key", None)
+    filled = json.loads(fill(json.dumps(profile), brand))
+    return json.dumps(filled, separators=(",", ":"), ensure_ascii=False)
+
+
 def copy_assets(assets: Path, write: bool) -> list[str]:
     problems: list[str] = []
     if not assets.is_dir():
@@ -389,8 +460,12 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="verify only, write nothing")
     ap.add_argument("--dev", action="store_true", help="allow an empty server.pub_key")
     ap.add_argument("--scan", action="store_true", help="report leftover brand strings")
-    ap.add_argument("--icons", choices=sorted(ICON_SETS), default="customer",
-                    help="icon set: customer (Support, Host) or agent")
+    ap.add_argument("--icons", choices=sorted(ICON_SETS),
+                    help="icon set: customer (Support, Host) or agent; default follows --profile")
+    ap.add_argument("--profile", choices=sorted(PROFILE_ICONS),
+                    help="build to rebrand for; picks the icon set and checks the profile")
+    ap.add_argument("--print-profile", choices=sorted(PROFILE_ICONS), metavar="NAME",
+                    help="print the profile JSON for SHAYGANDESK_PROFILE and exit")
     ap.add_argument("--write-allowlist", action="store_true",
                     help="with --scan: accept every current hit")
     args = ap.parse_args()
@@ -401,17 +476,29 @@ def main() -> int:
 
     try:
         problems: list[str] = []
+        if args.print_profile:
+            print(load_profile(args.print_profile, load_brand(), args.dev))
+            return 0
         if args.scan:
             problems += scan(args.write_allowlist)
         else:
             brand = load_brand()
             problems += apply_patches(brand, write=not args.check, dev=args.dev)
             if args.check:
-                # Both icon sets must still match upstream file paths.
+                # Both icon sets must still match upstream file paths, and every
+                # profile must be valid.
                 for assets in ICON_SETS.values():
                     problems += copy_assets(assets, write=False)
+                for name in sorted(PROFILE_ICONS):
+                    load_profile(name, brand, dev=True)
+                    print(f"ok     profile {name}")
             else:
-                problems += copy_assets(ICON_SETS[args.icons], write=True)
+                icons = args.icons or PROFILE_ICONS.get(args.profile, "customer")
+                problems += copy_assets(ICON_SETS[icons], write=True)
+                if args.profile:
+                    load_profile(args.profile, brand, args.dev)
+                    print(f"ok     profile {args.profile}; now export SHAYGANDESK_PROFILE "
+                          f"from --print-profile {args.profile} and build")
     except RebrandError as e:
         problems = [str(e)]
 
