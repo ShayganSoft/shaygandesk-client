@@ -1,0 +1,31 @@
+{
+  "_about": "ShayganDesk Host: managed customer PCs under contract. Receives only, installed as a service, unattended access with a per-machine password managed by the Console. Never bake a password here.",
+  "conn-type": "incoming",
+  "disable-settings": "Y",
+  "disable-ab": "Y",
+  "disable-account": "Y",
+  "default-settings": {
+    "lang": "fa"
+  },
+  "override-settings": {
+    "custom-rendezvous-server": "@@server.rendezvous@@",
+    "relay-server": "@@server.rendezvous@@",
+    "key": "@@server.pub_key@@",
+    "api-server": "@@server.api@@",
+    "approve-mode": "password",
+    "verification-method": "use-permanent-password",
+    "direct-server": "N",
+    "enable-lan-discovery": "N",
+    "allow-remote-config-modification": "Y",
+    "enable-check-update": "N",
+    "allow-auto-update": "N",
+    "hide-server-settings": "Y",
+    "hide-proxy-settings": "Y",
+    "hide-websocket-settings": "Y",
+    "hide-help-cards": "Y",
+    "allow-deep-link-server-settings": "N",
+    "allow-deep-link-password": "N",
+    "disable-change-permanent-password": "Y",
+    "disable-change-id": "Y"
+  }
+}
