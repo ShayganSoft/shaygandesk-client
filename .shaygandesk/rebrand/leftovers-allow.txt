@@ -1,0 +1,243 @@
+# Upstream brand strings accepted in the rebranded tree: tests, code
+# comments, Linux-only paths, internal identifiers kept on purpose.
+# Format: path<TAB>line text. Regenerate with --scan --write-allowlist
+# after review; a new entry in a sync PR diff needs a look.
+.cargo/config.toml	# glibc-static required, this may fix https://github.com/rustdesk/rustdesk/issues/9103, but I do not want this big change
+.gitmodules	url = https://github.com/rustdesk/hbb_common
+Cargo.toml	# https://github.com/rustdesk/rustdesk/discussions/10197, not use cpal on linux
+Cargo.toml	authors = ["rustdesk <info@rustdesk.com>"]
+build.py	Homepage: https://rustdesk.com
+build.py	Maintainer: rustdesk <info@rustdesk.com>
+flutter/android/app/build.gradle	namespace "com.carriez.flutter_hbb"
+flutter/android/app/src/debug/AndroidManifest.xml	package="com.carriez.flutter_hbb">
+flutter/android/app/src/main/AndroidManifest.xml	<action android:name="com.carriez.flutter_hbb.DEBUG_BOOT_COMPLETED" />
+flutter/android/app/src/main/AndroidManifest.xml	package="com.carriez.flutter_hbb">
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/AudioRecordHandle.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt	const val DEBUG_BOOT_COMPLETED = "com.carriez.flutter_hbb.DEBUG_BOOT_COMPLETED"
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/BootReceiver.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/DocumentDescriptors.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/DocumentLogs.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/DocumentPicker.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/DocumentStorage.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/DocumentTree.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/FloatingWindowService.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/InputService.kt	// https://github.com/rustdesk/rustdesk/blob/3a7594755341f023f56fa4b6a43b60d6b47df88d/flutter/lib/models/input_model.dart#L688
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/InputService.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainActivity.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainApplication.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt	// https://github.com/rustdesk/rustdesk/issues/4118#issuecomment-1515666629
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/MainService.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/PermissionRequestTransparentActivity.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/RdClipboardManager.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/VolumeController.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/com/carriez/flutter_hbb/common.kt	package com.carriez.flutter_hbb
+flutter/android/app/src/main/kotlin/ffi.kt	import com.carriez.flutter_hbb.RdClipboardManager
+flutter/android/app/src/profile/AndroidManifest.xml	package="com.carriez.flutter_hbb">
+flutter/build_fdroid.sh	# - versionCode from https://github.com/rustdesk/rustdesk/releases/download/fdroid-version/rustdesk-version.txt
+flutter/build_fdroid.sh	# - versionName from https://github.com/rustdesk/rustdesk/releases/download/fdroid-version/rustdesk-version.txt
+flutter/ios/Runner.xcodeproj/project.pbxproj	PRODUCT_BUNDLE_IDENTIFIER = com.carriez.flutterHbb;
+flutter/ios/Runner/Info.plist	<string>com.carriez.rustdesk</string>
+flutter/ios/exportOptions.plist	<key>com.carriez.flutterHbb</key>
+flutter/lib/common.dart	// See https://github.com/rustdesk/rustdesk/blob/9b9276e7524523d7f667fefcd0694d981443df0e/flutter/macos/Runner/Base.lproj/MainMenu.xib#L333
+flutter/lib/common.dart	// See known issue in https://github.com/rustdesk/rustdesk/pull/9840
+flutter/lib/common.dart	// https://github.com/rustdesk/rustdesk-server-pro/discussions/758
+flutter/lib/common.dart	// https://github.com/rustdesk/rustdesk/blob/317639169359936f7f9f85ef445ec9774218772d/flutter/lib/utils/multi_window_manager.dart#L163
+flutter/lib/common.dart	// https://github.com/rustdesk/rustdesk/blob/5e9a31340b899822090a3731769ae79c6bf5f3e5/src/ui/common.tis#L263
+flutter/lib/common.dart	// https://github.com/rustdesk/rustdesk/blob/ce1dac3b8613596b4d8ae981275f9335489eb935/flutter/lib/desktop/widgets/tabbar_widget.dart#L385
+flutter/lib/common.dart	// https://github.com/rustdesk/rustdesk/blob/ce1dac3b8613596b4d8ae981275f9335489eb935/flutter/lib/desktop/widgets/tabbar_widget.dart#L399
+flutter/lib/common.dart	// https://github.com/rustdesk/rustdesk/discussions/8825
+flutter/lib/common.dart	// https://rustdesk.com/docs/en/self-host/client-configuration/advanced-settings/#whitelist
+flutter/lib/common.dart	18, // https://github.com/rustdesk/rustdesk-server-pro/issues/261
+flutter/lib/common/widgets/toolbar.dart	'https://github.com/rustdesk/rustdesk/issues/14586';
+flutter/lib/common/widgets/toolbar.dart	// https://github.com/rustdesk/rustdesk/pull/9731
+flutter/lib/desktop/pages/desktop_home_page.dart	'https://rustdesk.com/docs/en/client/linux/#permissions-issue',
+flutter/lib/desktop/pages/desktop_home_page.dart	link: 'https://rustdesk.com/docs/en/client/linux/#login-screen'));
+flutter/lib/desktop/pages/desktop_home_page.dart	link: 'https://rustdesk.com/docs/en/client/linux/#x11-required'));
+flutter/lib/desktop/pages/desktop_setting_page.dart	'Copyright © ${DateTime.now().toString().substring(0, 4)} Shaygan Soft. Based on RustDesk, © Purslane Tech Pte. Ltd. (AGPL-3.0)\n$license',
+flutter/lib/desktop/widgets/tabbar_widget.dart	// https://github.com/rustdesk/rustdesk/issues/16512
+flutter/lib/mobile/pages/remote_page.dart	// https://github.com/rustdesk/rustdesk/discussions/11843#discussioncomment-13499698 - Virtual keyboard issue
+flutter/lib/mobile/pages/remote_page.dart	// workaround for https://github.com/rustdesk/rustdesk/issues/3131
+flutter/lib/mobile/pages/view_camera_page.dart	// workaround for https://github.com/rustdesk/rustdesk/issues/3131
+flutter/lib/models/input_model.dart	// May fix https://github.com/rustdesk/rustdesk/issues/13009
+flutter/lib/models/input_model.dart	// https://github.com/rustdesk/rustdesk/issues/6678
+flutter/lib/models/model.dart	// https://github.com/rustdesk/rustdesk/discussions/14048
+flutter/lib/models/model.dart	// tmp fix for https://github.com/rustdesk/rustdesk/pull/3706#issuecomment-1481242389
+flutter/lib/models/native_model.dart	/// cover. https://github.com/rustdesk/rustdesk/discussions/14407
+flutter/lib/models/state_model.dart	// https://github.com/rustdesk/rustdesk/issues/9675
+flutter/lib/models/terminal_model.dart	//   (https://github.com/rustdesk/rustdesk/issues/14907).
+flutter/linux/CMakeLists.txt	set(APPLICATION_ID "com.carriez.flutter_hbb")
+flutter/linux/main.cc	// https://github.com/rustdesk/rustdesk/discussions/14407
+flutter/windows/runner/flutter_window.cpp	// https://github.com/rustdesk/rustdesk/issues/6756
+flutter/windows/runner/main.cpp	// disabled. See: https://github.com/rustdesk/rustdesk-server-pro/issues/991#issuecomment-4978376890
+libs/base/Cargo.toml	authors = ["rustdesk <info@rustdesk.com>"]
+libs/base/src/platform/linux.rs	// some case, there is no seat0 https://github.com/rustdesk/rustdesk/issues/73
+libs/enigo/src/macos/macos_impl.rs	// no idea why below char not working with shift, https://github.com/rustdesk/rustdesk/issues/406#issuecomment-1145157327
+libs/enigo/src/win/win_impl.rs	// https://github.com/rustdesk/rustdesk/blob/1bc0dd791ed8344997024dc46626bd2ca7df73d2/src/server/input_service.rs#L1348
+libs/enigo/src/win/win_impl.rs	// https://github.com/rustdesk/rustdesk/issues/366
+libs/hbb_common/Cargo.toml	# new sysinfo issue: https://github.com/rustdesk/rustdesk/pull/6330#issuecomment-2270871442
+libs/hbb_common/src/config.rs	pub static ref ORG: RwLock<String> = RwLock::new("com.carriez".to_owned());
+libs/hbb_common/src/lib.rs	// https://github.com/rustdesk/rustdesk/blob/85db6779828349b23ca3eba91cc7cd36c5337797/src/common.rs#L822
+libs/hbb_common/src/proxy.rs	// https://github.com/rustdesk/rustdesk-server-pro/issues/189#issuecomment-1895701480
+libs/hbb_common/src/sh.rs	// See https://github.com/rustdesk/rustdesk/discussions/11959
+libs/hbb_common/src/socket_client.rs	"rustdesk.com"
+libs/hbb_common/src/socket_client.rs	if ("rustdesk.com:80")
+libs/hbb_common/src/socket_client.rs	ipv4_to_ipv6("rustdesk.com".to_owned(), false),
+libs/hbb_common/src/websocket.rs	"https://api.rustdesk.com".to_string(),
+libs/hbb_common/src/websocket.rs	"https://rustdesk.com:8443".to_string(),
+libs/hbb_common/src/websocket.rs	"rustdesk.com".to_string(),
+libs/hbb_common/src/websocket.rs	"wss://relay.rustdesk.com:8443/ws/relay"
+libs/hbb_common/src/websocket.rs	"wss://rustdesk.com/ws/relay"
+libs/hbb_common/src/websocket.rs	"wss://rustdesk.com:8443/ws/id"
+libs/hbb_common/src/websocket.rs	"wss://rustdesk.com:8443/ws/relay"
+libs/hbb_common/src/websocket.rs	// https://github.com/rustdesk/rustdesk-server/blob/235a3c326ceb665e941edb50ab79faa1208f7507/src/relay_server.rs#L83, based on relay port.
+libs/hbb_common/src/websocket.rs	// https://github.com/rustdesk/rustdesk/blob/6ffbcd1375771f2482ec4810680623a269be70f1/src/rendezvous_mediator.rs#L615
+libs/hbb_common/src/websocket.rs	Config::set_option("relay-server".to_string(), "relay.rustdesk.com".to_string());
+libs/hbb_common/src/websocket.rs	assert_eq!(check_ws("rustdesk.com:21115"), "ws://rustdesk.com/ws/id");
+libs/hbb_common/src/websocket.rs	assert_eq!(check_ws("rustdesk.com:21115"), "wss://rustdesk.com/ws/id");
+libs/hbb_common/src/websocket.rs	assert_eq!(check_ws("rustdesk.com:21116"), "ws://rustdesk.com/ws/id");
+libs/hbb_common/src/websocket.rs	assert_eq!(check_ws("rustdesk.com:21116"), "wss://rustdesk.com/ws/id");
+libs/hbb_common/src/websocket.rs	assert_eq!(check_ws("rustdesk.com:21117"), "ws://rustdesk.com/ws/relay");
+libs/hbb_common/src/websocket.rs	check_ws("relay.rustdesk.com:21117"),
+libs/hbb_common/src/websocket.rs	check_ws("rustdesk.com:21116"),
+libs/hbb_common/src/websocket.rs	check_ws("rustdesk.com:21117"),
+libs/hbb_common/src/websocket.rs	check_ws("rustdesk.com:34567"),
+libs/libxdo-sys-stub/src/lib.rs	// https://github.com/rustdesk/rustdesk/issues/13711
+libs/scrap/src/common/camera.rs	// https://github.com/rustdesk/rustdesk/pull/12010#issue-3125329069
+libs/scrap/src/wayland/display.rs	/// leaving it alone. https://github.com/rustdesk/rustdesk/issues/15601
+libs/scrap/src/wayland/pipewire.rs	// https://github.com/rustdesk/rustdesk/issues/6116#issuecomment-1817724244
+res/msi/Package/License.rtf	), processes personal data in connection with the activities and services concerning the operation of the website rustdesk.com and other websites or social media profiles run and managed by us (hereinafter the \'93}{\rtlch\fcs1 \ab\af1\afs21 \ltrch\fcs0
+res/msi/Package/License.rtf	\fs18\lang1033\langfe2052\langnp1033\insrsid8979511\charrsid8979511 \loch\af1\dbch\af31505\hich\f1 \'94\loch\f1 \hich\f1 ) governs the terms and conditions under which Purslane Tech Pte. Ltd. (hereinafter \'93}{\rtlch\fcs1 \ab\af1\afs21 \ltrch\fcs0
+res/msi/preprocess.py	license_content = license_content.replace("website rustdesk.com and other ", "")
+res/msi/preprocess.py	license_content = re.sub(r"Purslane(?: Tech Pte\.)? Ltd", app_name, license_content, flags=re.IGNORECASE)
+res/update/test_generate_update_metadata.py	OFFICIAL_RELEASE_BASE_URL = "https://github.com/rustdesk/rustdesk/releases/download"
+res/update/test_macos_update_scripts.py	bundle_id = "com.carriez.rustdesk"
+res/update/test_update_metadata_cli.py	"https://github.com/rustdesk/rustdesk/releases/download",
+src/client.rs	// deadline: https://github.com/rustdesk/rustdesk-server-pro/discussions/325, most likely comes from secure tcp timeout
+src/client.rs	link: "https://rustdesk.com/docs/en/manual/linux/#login-screen",
+src/client.rs	pub const SCRAP_X11_REF_URL: &str = "https://rustdesk.com/docs/en/manual/linux/#x11-required";
+src/client/io_loop.rs	// https://github.com/rustdesk/rustdesk/discussions/9010
+src/client/io_loop.rs	// https://github.com/rustdesk/rustdesk/issues/3703#issuecomment-1474734754
+src/clipboard.rs	// https://github.com/rustdesk/rustdesk/issues/9222#issuecomment-2329233175
+src/clipboard.rs	// https://github.com/rustdesk/rustdesk/issues/9263
+src/common.rs	"http://github.com/rustdesk/rustdesk/releases/tag/v1.4.6",
+src/common.rs	"https://admin.rustdesk.com"
+src/common.rs	"https://admin.rustdesk.com/api/login",
+src/common.rs	"https://github.com/rustdesk/other/releases/tag/v1.4.6",
+src/common.rs	"https://github.com/rustdesk/rustdesk/releases/download/v1.4.6/rustdesk.exe",
+src/common.rs	"https://github.com/rustdesk/rustdesk/releases/tag/%2e%2e",
+src/common.rs	"https://github.com/rustdesk/rustdesk/releases/tag/v1%2F4%2F6",
+src/common.rs	"https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6#asset",
+src/common.rs	"https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6/extra",
+src/common.rs	"https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6?x=1",
+src/common.rs	"https://user@github.com/rustdesk/rustdesk/releases/tag/v1.4.6",
+src/common.rs	// Because the url is always `https://api.rustdesk.com/version/latest`.
+src/common.rs	// on mac, p.cmd() get "/Applications/RustDesk.app/Contents/MacOS/RustDesk", "XPC_SERVICE_NAME=com.carriez.RustDesk_server"
+src/common.rs	assert!(!is_public("api.rustdesk.com.evil.test"));
+src/common.rs	assert!(!is_public("hello-rustdesk.com"));
+src/common.rs	assert!(!is_public("https://rustdesk.com@evil.test"));
+src/common.rs	assert!(is_public("api.rustdesk.com:21117"));
+src/common.rs	assert!(is_public("rustdesk.com/"));
+src/common.rs	assert!(is_public("rustdesk.com:21117"));
+src/common.rs	host == "rustdesk.com" || host.ends_with(".rustdesk.com")
+src/common.rs	let update_url = "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6";
+src/custom_server.rs	// https://github.com/rustdesk/rustdesk/issues/4162
+src/hbbs_http/http_client.rs	// https://github.com/rustdesk/rustdesk/issues/11569
+src/hbbs_http/sync.rs	// https://github.com/rustdesk/rustdesk/discussions/8031
+src/ipc.rs	// https://github.com/rustdesk/rustdesk/discussions/9254
+src/keyboard.rs	// https://github.com/rustdesk/rustdesk/issues/1371
+src/keyboard.rs	// https://github.com/rustdesk/rustdesk/issues/8599
+src/keyboard.rs	// https://github.com/rustdesk/rustdesk/wiki/FAQ#keyboard-translation-modes
+src/lan.rs	// removing v4_addr.is_private() check, https://github.com/rustdesk/rustdesk/issues/4663
+src/lang.rs	// https://github.com/rustdesk/rustdesk-server-pro/issues/845
+src/manual_update.rs	"com.carriez.rustdesk",
+src/manual_update.rs	const PUBLIC_MACOS_BUNDLE_ID: &str = "com.carriez.rustdesk";
+src/manual_update.rs	expected_update_package_id(false, Some("com.carriez.rustdesk".to_owned())).unwrap()
+src/manual_update.rs	expected_update_package_id(true, Some("com.carriez.rustdesk".to_owned())).unwrap()
+src/platform/android_log.rs	pub extern "system" fn Java_com_carriez_flutter_1hbb_DocumentLogs_setEnabled(
+src/platform/linux.rs	// for fixing https://github.com/rustdesk/rustdesk/issues/3129 to avoid too much dbus calling,
+src/platform/linux.rs	// https://github.com/rustdesk/hbb_common/blob/ebb4d4a48cf7ed6ca62e93f8ed124065c6408536/src/platform/linux.rs#L119
+src/platform/linux.rs	// https://github.com/rustdesk/rustdesk/issues/13705
+src/platform/linux.rs	// https://github.com/rustdesk/rustdesk/issues/4863
+src/platform/linux.rs	/// See issue: https://github.com/rustdesk/rustdesk/issues/9003
+src/platform/linux.rs	/// https://github.com/rustdesk/rustdesk/issues/15952
+src/platform/macos.rs	"/Library/LaunchAgents/com.carriez.{}_server.plist",
+src/platform/macos.rs	"/Library/LaunchDaemons/com.carriez.{}_service.plist",
+src/platform/macos.rs	// remove just one app from all the permissions: tccutil reset All com.carriez.rustdesk
+src/platform/macos.rs	for (bundle_id, accepted) in [("com.carriez.rustdesk", true), ("example.other", false)] {
+src/platform/macos.rs	info("com.carriez.rustdesk"),
+src/platform/macos.rs	let agent_label = format!("com.carriez.{}_server", app_name);
+src/platform/macos.rs	let agent_plist = format!("/Library/LaunchAgents/com.carriez.{}_server.plist", app_name);
+src/platform/macos.rs	let daemon_label = format!("com.carriez.{}_service", app_name);
+src/platform/macos.rs	let daemon_plist = format!("/Library/LaunchDaemons/com.carriez.{}_service.plist", app_name);
+src/platform/macos.rs	s = s.replace("com.carriez.rustdesk", &bundleid);
+src/platform/privileges_scripts/agent.plist	<string>com.carriez.RustDesk_server</string>
+src/platform/privileges_scripts/agent.plist	<string>com.carriez.rustdesk</string>
+src/platform/privileges_scripts/daemon.plist	<string>com.carriez.RustDesk_service</string>
+src/platform/privileges_scripts/daemon.plist	<string>com.carriez.rustdesk</string>
+src/platform/privileges_scripts/install.scpt	set prefs_dir to "/Users/" & user & "/Library/Preferences/com.carriez.RustDesk/"
+src/platform/privileges_scripts/install.scpt	set sh1 to "echo " & quoted form of daemon_file & " > /Library/LaunchDaemons/com.carriez.RustDesk_service.plist && chown root:wheel /Library/LaunchDaemons/com.carriez.RustDesk_service.plist;"
+src/platform/privileges_scripts/install.scpt	set sh2 to "echo " & quoted form of agent_file & " > /Library/LaunchAgents/com.carriez.RustDesk_server.plist && chown root:wheel /Library/LaunchAgents/com.carriez.RustDesk_server.plist;"
+src/platform/privileges_scripts/install.scpt	set sh3 to "cp -rf " & prefs_toml & " /var/root/Library/Preferences/com.carriez.RustDesk/;"
+src/platform/privileges_scripts/install.scpt	set sh4 to "cp -rf " & prefs2_toml & " /var/root/Library/Preferences/com.carriez.RustDesk/;"
+src/platform/privileges_scripts/install.scpt	set sh5 to "launchctl bootout system/com.carriez.RustDesk_service 2>/dev/null || launchctl unload -w /Library/LaunchDaemons/com.carriez.RustDesk_service.plist 2>/dev/null || true; launchctl bootstrap system /Library/LaunchDaemons/com.carriez.RustDesk_service.plist 2>/dev/null || launchctl load -w /Library/LaunchDaemons/com.carriez.RustDesk_service.plist;"
+src/platform/privileges_scripts/uninstall.scpt	set sh1 to "launchctl unload -w /Library/LaunchDaemons/com.carriez.RustDesk_service.plist;"
+src/platform/privileges_scripts/uninstall.scpt	set sh2 to "/bin/rm /Library/LaunchDaemons/com.carriez.RustDesk_service.plist;"
+src/platform/privileges_scripts/uninstall.scpt	set sh3 to "/bin/rm /Library/LaunchAgents/com.carriez.RustDesk_server.plist;"
+src/platform/privileges_scripts/update.scpt	set agent_plist to "/Library/LaunchAgents/com.carriez.RustDesk_server.plist"
+src/platform/privileges_scripts/update.scpt	set daemon_label to "com.carriez.RustDesk_service"
+src/platform/privileges_scripts/update.scpt	set daemon_plist to "/Library/LaunchDaemons/com.carriez.RustDesk_service.plist"
+src/platform/windows.cc	// https://github.com/rustdesk/rustdesk/discussions/937#discussioncomment-12373814 citrix session
+src/platform/windows.rs	// Note: without if exist, the bat may exit in advance on some Windows7 https://github.com/rustdesk/rustdesk/issues/895
+src/platform/windows.rs	// https://github.com/rustdesk/hbb_common/blob/8b0e25867375ba9e6bff548acf44fe6d6ffa7c0e/src/config.rs#L1384
+src/platform/windows.rs	// https://github.com/rustdesk/rustdesk/commit/f4bdfb6936ae4804fc8ab1cf560db192622ad01a
+src/platform/windows.rs	// https://github.com/rustdesk/rustdesk/discussions/10039
+src/platform/windows.rs	// https://github.com/rustdesk/rustdesk/issues/13735
+src/platform/windows_delete_test_cert.cc	// https://github.com/rustdesk/rustdesk/discussions/6444#discussioncomment-9010062
+src/privacy_mode/win_virtual_display.rs	// https://github.com/rustdesk/rustdesk/pull/12114#issuecomment-2983054370
+src/rendezvous_mediator.rs	// https://github.com/rustdesk/rustdesk/issues/12233
+src/server/connection.rs	// https://github.com/rustdesk/rustdesk-server-pro/discussions/382#discussioncomment-10525725, cm may start failed
+src/server/connection.rs	// https://github.com/rustdesk/rustdesk-server-pro/discussions/646
+src/server/connection.rs	// https://github.com/rustdesk/rustdesk/issues/6793
+src/server/connection.rs	// https://github.com/rustdesk/rustdesk/issues/8633
+src/server/display_service.rs	// block, or even crash here, https://github.com/rustdesk/rustdesk/blob/0bb4d43e9ea9d9dfb9c46c8d27d1a97cd0ad6bea/libs/scrap/src/wayland/pipewire.rs#L235
+src/server/display_service.rs	// https://github.com/rustdesk/rustdesk/discussions/6042, avoiding dbus call
+src/server/display_service.rs	// https://github.com/rustdesk/rustdesk/issues/15601
+src/server/display_service.rs	// https://github.com/rustdesk/rustdesk/pull/8537
+src/server/display_service.rs	// range and land offset, https://github.com/rustdesk/rustdesk/issues/15601
+src/server/input_service.rs	// It looks like https://github.com/rustdesk/rustdesk/issues/9729#issuecomment-2432306822
+src/server/input_service.rs	// https://github.com/rustdesk/rustdesk/issues/332
+src/server/input_service.rs	// https://github.com/rustdesk/rustdesk/issues/3928#issuecomment-1496936687
+src/server/input_service.rs	// https://github.com/rustdesk/rustdesk/issues/3928#issuecomment-1500415822
+src/server/input_service.rs	// https://github.com/rustdesk/rustdesk/issues/3928#issuecomment-1500773473
+src/server/input_service.rs	// https://github.com/rustdesk/rustdesk/issues/9729
+src/server/input_service.rs	// them onto the current layout. https://github.com/rustdesk/rustdesk/issues/15601
+src/server/rdp_input.rs	// https://github.com/rustdesk/rustdesk/pull/9019#issuecomment-2295252388
+src/server/video_service.rs	// https://github.com/rustdesk/rustdesk/blob/63e6b2f8ab51743e77a151e2b7ff18816f5fa2fb/libs/scrap/src/common/wayland.rs#L81
+src/server/video_service.rs	// https://github.com/rustdesk/rustdesk/issues/4276
+src/server/wayland.rs	// was active, https://github.com/rustdesk/rustdesk/issues/15601
+src/tray.rs	// `check_process("--tray", ..)`. https://github.com/rustdesk/rustdesk/issues/15689
+src/tray.rs	// for fixing https://github.com/rustdesk/rustdesk/discussions/10210#discussioncomment-14600745
+src/ui.rs	// https://github.com/rustdesk/rustdesk/issues/132#issuecomment-886069737
+src/ui/index.tis	<div .link .custom-event url='https://rustdesk.com'>" + translate("Website") + "</div> \
+src/ui/index.tis	<div .link .custom-event url='https://rustdesk.com/privacy.html'>" + translate("Privacy Statement") + "</div> \
+src/ui/index.tis	<div style='background: #2c8cff; color: white; padding: 1em; margin-top: 1em;'>Copyright &copy; 2026 Purslane Tech Pte. Ltd.\
+src/ui/index.tis	handler.open_url("https://rustdesk.com");
+src/ui/index.tis	handler.open_url("https://rustdesk.com/blog/id-relay-set/");
+src/ui/index.tis	handler.open_url("https://rustdesk.com/download");
+src/ui/install.tis	view.open_url("http://rustdesk.com/privacy");
+src/ui_session_interface.rs	// https://github.com/rustdesk/rustdesk/blob/07cf1b4db5ef2f925efd3b16b87c33ce03c94809/src/keyboard.rs#L1029
+src/update_metadata_tests.rs	"https://github.com/rustdesk/rustdesk/releases/download/v1.4.6/",
+src/update_metadata_tests.rs	"https://github.com/rustdesk/rustdesk/releases/download/v1.4.6/{file_name}"
+src/update_metadata_tests.rs	("url", json!("https://github.com/rustdesk/rustdesk/releases/download/v1.4.6/other.exe"), true),
+src/update_metadata_tests.rs	("url", json!("https://github.com/rustdesk/rustdesk/releases/download/v1.4.7/rustdesk-1.4.6-x86_64.exe"), true),
+src/update_metadata_tests.rs	json!({"platform":"windows","arch":"x86_64","format":"exe","url":"https://github.com/rustdesk/rustdesk/releases/download/v1.4.6/rustdesk-1.4.6-x86_64.exe","file_name":"rustdesk-1.4.6-x86_64.exe","size":123456,"sha256":SHA256})
+src/update_metadata_tests.rs	let metadata = br#"{"schema_version":1,"app":"rustdesk","package_id":"rustdesk","version":"1.4.6","release_id":"v1.4.6","published_at":"2026-05-14T00:00:00Z","signature_key_id":"python-test-ed25519-main","artifacts":[{"platform":"windows","arch":"x86_64","format":"exe","url":"https://github.com/rustdesk/rustdesk/releases/download/v1.4.6/rustdesk-1.4.6-x86_64.exe","file_name":"rustdesk-1.4.6-x86_64.exe","size":8,"sha256":"304ca1638c5effa6832e0e15b958a8f74847efe4df9c3f3187216e921c168fed"}]}"#;
+src/updater/artifact.rs	"http://github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe",
+src/updater/artifact.rs	"https://github.com/rustdesk/rustdesk/releases/download/1.4.0/rustdesk-1.4.0-x86_64.dmg",
+src/updater/artifact.rs	"https://github.com/rustdesk/rustdesk/releases/download/1/",
+src/updater/artifact.rs	"https://github.com/rustdesk/rustdesk/releases/download/1/C:rustdesk.exe",
+src/updater/artifact.rs	"https://github.com/rustdesk/rustdesk/releases/download/1/nested/rustdesk.exe",
+src/updater/artifact.rs	"https://github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe#download",
+src/updater/artifact.rs	"https://github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe?download=1",
+src/updater/artifact.rs	"https://user@github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe",
+src/updater/artifact.rs	format!("https://github.com/rustdesk/rustdesk/releases/download/{release_id}/");
